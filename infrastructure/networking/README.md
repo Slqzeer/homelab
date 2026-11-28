@@ -110,3 +110,17 @@ device scopes and no policy access, and widening it would let the in-cluster
 operator rewrite the tailnet policy. Neither secret value exists in any
 repository — GitHub stores them encrypted and exposes them only to workflow
 runs.
+
+## TLE client CI: `tag:tle-ci`
+
+The-Last-Exam/client's `e2e-tle-dev` workflow joins the tailnet from
+GitHub-hosted runners as an ephemeral node tagged `tag:tle-ci` (Tailscale
+GitHub Action, workload identity federation: no long-lived secret). It plays
+one autoplay match against the tle-dev player ingress.
+
+That tag gets exactly one grant: `svc:tle-dev` on `tcp:443`. It is kept out of
+the general grant by listing that grant's sources explicitly
+(`autogroup:member`, `tag:k8s`, `tag:k8s-operator`) instead of `*`; the ACL
+test in `policy.hujson` checks that `tag:tle-ci` reaches no device. A new tag
+added to `tagOwners` must also be added to that source list if it should keep
+full access.

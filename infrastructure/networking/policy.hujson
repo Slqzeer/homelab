@@ -13,12 +13,23 @@
     // Define grants that govern access for users, groups, autogroups, tags,
     // Tailscale IP addresses, and subnet ranges.
     "grants": [
-        // Allow all connections.
-        // Comment this section out if you want to define specific restrictions.
+        // Allow all connections between the tailnet's own devices: members'
+        // devices and the Kubernetes operator's proxies. Every tag that can
+        // exist is listed in tagOwners below, so this is everything except
+        // tag:tle-ci, which gets the single grant that follows.
         {
-            "src": ["*"],
+            "src": ["autogroup:member", "tag:k8s", "tag:k8s-operator"],
             "dst": ["*"],
             "ip":  ["*"],
+        },
+
+        // TLE client CI (The-Last-Exam/client, workflow e2e-tle-dev): ephemeral
+        // GitHub-hosted runners reach the tle-dev player ingress over HTTPS
+        // and nothing else.
+        {
+            "src": ["tag:tle-ci"],
+            "dst": ["svc:tle-dev"],
+            "ip":  ["tcp:443"],
         },
 
         // Allow users in "group:example" to access "tag:example", but only from
@@ -65,6 +76,8 @@
     "tagOwners": {
         "tag:k8s-operator": [],
         "tag:k8s":          ["tag:k8s-operator"],
+        // Ephemeral GitHub Actions runners of The-Last-Exam/client.
+        "tag:tle-ci":       [],
     },
 
     "autoApprovers": {
@@ -74,11 +87,11 @@
     },
 
     // Test access rules every time they're saved.
-    // "tests": [
-    //   {
-    //       "src": "alice@example.com",
-    //       "accept": ["tag:example"],
-    //       "deny": ["100.101.102.103:443"],
-    //   },
-    // ],
+    "tests": [
+        // CI runners reach no device: only the svc:tle-dev grant applies to them.
+        {
+            "src":  "tag:tle-ci",
+            "deny": ["tag:k8s:443", "tag:k8s:80", "tag:k8s-operator:443", "tag:k8s:22"],
+        },
+    ],
 }
