@@ -1,14 +1,6 @@
-.superpowers/
-summary.txt
-# Byte-compiled Python from the unittest suites CI runs. Untracked here for
-# months because nothing ignored them, which means one `git add -A` would
-# commit .pyc files.
 __pycache__/
 *.pyc
-# Real tle-dev Vault seed values; only *.env.example templates are committed.
-apps/tle-dev/vault-seed/.env.*
-!apps/tle-dev/vault-seed/.env.tle-dev-auth.example
-!apps/tle-dev/vault-seed/.env.tle-dev-data.example
-!apps/tle-dev/vault-seed/.env.tle-dev-misc.example
-apps/tle-dev/vault-seed/*.pem
-apps/tle-dev/vault-seed/*.json
+# Local leftovers of the removed cluster and agent tooling; never commit them.
+.superpowers/
+apps/
+platform/
