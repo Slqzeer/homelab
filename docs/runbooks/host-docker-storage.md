@@ -10,10 +10,6 @@ images, containers, volumes and build cache.
 | --- | --- | --- | --- |
 | Docker | `/srv/docker` | `0710` | `data-root` in `/etc/docker/daemon.json` |
 | System containerd | `/srv/containerd` | `0700` | top-level `root` in `/etc/containerd/config.toml` |
-| k3s | `/srv/kubernetes/data` | unchanged | k3s data-dir, with its own embedded containerd |
-
-The k3s containerd is a separate instance: stopping Docker and the system
-containerd does not touch the cluster.
 
 ## Why both roots
 
@@ -35,7 +31,7 @@ Expect `/srv/docker overlayfs`, `root = "/srv/containerd"`, a count of `0`, and
 
 Use a non-root UID and `--pull always`. `/srv` carries a default ACL, and a
 snapshot root that inherits one breaks non-root containers while root containers
-keep working. See [troubleshooting entry 1](../troubleshooting.md#1-non-root-containers-fail-to-start-permission-denied-on-their-own-binary).
+keep working.
 
 ## The `containerd.io` upgrade
 
@@ -47,12 +43,10 @@ line and restart `containerd` and `docker`.
 
 ## Move the roots again
 
-Run this outside the 05:00 nightly reboot window. Wait until no GitHub runner has
-a job and no agent work is running. Inventory the images, volumes and containers
+Run this outside the 05:00 nightly reboot window, when no agent work is running. Inventory the images, volumes and containers
 first, so they can be compared afterwards.
 
 ```bash
-sudo systemctl stop 'actions.runner.*'
 sudo systemctl stop docker.socket docker containerd
 
 sudo install -d -m 0710 -o root -g root <new-docker-root>
@@ -68,7 +62,7 @@ nothing. Then:
 
 1. Point `data-root` and `root` at the new paths.
 2. Rename the old roots to `<old-root>.old`. Do not delete them.
-3. Start `containerd`, `docker.socket` and `docker`, then the runners.
+3. Start `containerd`, `docker.socket` and `docker`.
 4. Run the checks in [Verify](#verify) and compare the inventories.
 
 Keep the `.old` directories until 48 hours have passed and one nightly reboot
@@ -81,7 +75,7 @@ Rollback needs the `.old` directories.
 1. Stop `docker.socket`, `docker` and `containerd`.
 2. Restore the previous `data-root` and `root` settings.
 3. Rename both `.old` directories back to their original paths.
-4. Start `containerd`, `docker.socket` and `docker`, then the runners.
+4. Start `containerd`, `docker.socket` and `docker`.
 
 Anything written to the new roots since the move stays there and is not in the
 restored data.
