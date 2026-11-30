@@ -66,11 +66,11 @@ operator rewrite the tailnet policy. Neither secret value exists in any
 repository — GitHub stores them encrypted and exposes them only to workflow
 runs.
 
-## Leftovers of the k3s cluster
+## What the policy grants
 
-The policy still holds the tags and grants of the removed cluster and of its
-CI: `tag:k8s-operator`, `tag:k8s`, the `autoApprovers.services` stanza,
-`tag:tle-ci` and its grant to `svc:tle-dev`. No device carries those tags any
-more. Removing them is a live change to the tailnet: follow the rule above
-(copy the live policy first) and keep the general grant working for
-`autogroup:member`.
+- Members' devices and the Hermes host (`tag:hermes-host`) reach each other.
+- Members reach the Hermes dashboard, published as the Tailscale Service
+  `svc:hermes` on `tcp:443`, auto-approved for `tag:hermes-host`.
+- Tailscale SSH in check mode to one's own devices and to the Hermes host.
+
+The k3s-era tags (`tag:k8s`, `tag:k8s-operator`, `tag:tle-ci`) are gone.
