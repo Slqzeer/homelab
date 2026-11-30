@@ -27,8 +27,3 @@ lives in the agent platform repository (`host/nightly-reboot.sh`): it waits for
 running agent work, stops the Hermes gateway, then reboots. Services come back
 by their restart policy (`unless-stopped` for the Docker stacks, user timers for
 the rest).
-
-## Leftovers of the k3s cluster
-
-`/srv/kubernetes` (root, group `k3s-admin`) is the empty data directory of the
-removed k3s. It can be deleted together with the `k3s-admin` group.
