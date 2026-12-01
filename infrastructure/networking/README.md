@@ -68,9 +68,12 @@ runs.
 
 ## What the policy grants
 
-- Members' devices and the Hermes host (`tag:hermes-host`) reach each other.
+- Members' devices and the `tle` host (`tag:hermes-host`) reach each other.
 - Members reach the Hermes dashboard, published as the Tailscale Service
   `svc:hermes` on `tcp:443`, auto-approved for `tag:hermes-host`.
-- Tailscale SSH in check mode to one's own devices and to the Hermes host.
+- Tailscale SSH in check mode to one's own devices and to the `tle` host.
+
+`tle` is the host's MagicDNS name. `tag:hermes-host` is its existing policy
+tag, and `svc:hermes` names the Hermes service; neither is the host name.
 
 The k3s-era tags (`tag:k8s`, `tag:k8s-operator`, `tag:tle-ci`) are gone.
