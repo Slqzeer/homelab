@@ -1,6 +1,6 @@
 # The host
 
-One machine, reachable only through the tailnet.
+One machine, named `tle` on the tailnet and reachable only through it.
 
 ## Disks
 
