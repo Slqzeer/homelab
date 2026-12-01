@@ -1,6 +1,6 @@
 # homelab
 
-What describes the homelab host itself: one Linux machine on a Tailscale
+What describes the `tle` host itself: one Linux machine on a Tailscale
 tailnet. The k3s cluster and its GitOps configuration (Argo CD, Vault,
 Keycloak, ARC runners, tle-dev) were removed on 2026-11-30; they stay in this
 repository's git history.

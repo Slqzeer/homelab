@@ -33,11 +33,11 @@ survives a reboot. The Compose service has `restart: unless-stopped`.
 
 ## Connect
 
-On a tailnet member device, use the host's MagicDNS name (shown by
-`tailscale status`) and port `5432`:
+On a tailnet member device, use the host's MagicDNS name `tle` and port
+`5432`:
 
 ```text
-host=<host-tailnet-name> port=5432 dbname=dev user=dev
+host=tle port=5432 dbname=dev user=dev
 ```
 
 Use the password from `.local/postgresql-dev-password` in the client. For a
