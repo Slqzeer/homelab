@@ -4,3 +4,5 @@ __pycache__/
 .superpowers/
 apps/
 platform/
+# Local service credentials. This repository is public.
+.local/
