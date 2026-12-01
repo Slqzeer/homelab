@@ -8,6 +8,7 @@ repository's git history.
 | Path | Contents |
 | --- | --- |
 | `infrastructure/networking/` | Tailnet policy (`policy.hujson`), applied to the live tailnet by `.github/workflows/tailscale-acl.yaml` |
+| `infrastructure/postgresql-dev/` | Independent PostgreSQL instance for development, published privately through Tailscale Serve |
 | `docs/host.md` | The host: disks, kernel pin, nightly reboot |
 | `docs/runbooks/host-docker-storage.md` | Why Docker and containerd store their data on `/srv`, and how to move them |
 
