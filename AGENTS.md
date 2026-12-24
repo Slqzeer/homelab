@@ -5,10 +5,9 @@ notes. Read `README.md` first.
 
 ## Rules
 
-- `infrastructure/networking/policy.hujson` replaces the live tailnet policy
-  on every push to `main` that touches it. Read
-  `infrastructure/networking/README.md` before changing it, and never merge a
-  change to it without the owner's explicit approval.
+- `infrastructure/networking/policy.hujson` is an old copy. The live tailnet
+  policy is edited in the Tailscale admin console: never apply the file, and
+  never restore a workflow that does, without the owner's explicit approval.
 - No application deployment lives here: an application deploys from its own
   repository.
 - This repository is public. Never commit secrets or personal data.
