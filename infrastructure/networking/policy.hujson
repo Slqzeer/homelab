@@ -1,4 +1,5 @@
-// Copied from the live tailnet policy on 2026-12-01, then tag:tle-ci removed.
+// Old copy of the tailnet policy (2026-12-01). NOT the live policy: do not apply it.
+// The live policy is edited in the Tailscale admin console, see README.md.
 {
     "tagOwners": {
         // Hôte du Service svc:hermes (la machine qui fait tourner Hermes).
